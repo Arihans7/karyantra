@@ -2,8 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ContactBand from "@/components/ContactBand";
 import Faq from "@/components/Faq";
-import PageHero from "@/components/PageHero";
-import { Plate } from "@/components/Showcase";
+import PageHero, { STILLS } from "@/components/PageHero";
+import { Devices } from "@/components/Showcase";
 import { fill, localePath, type Locale } from "@/lib/i18n";
 import { areaServed, JsonLd, pageMeta, providerRef } from "@/lib/seo";
 import { getService, getServices } from "@/lib/services";
@@ -21,6 +21,7 @@ export default function Service({ locale, slug }: { locale: Locale; slug: string
   if (!s) notFound();
   const t = ui(locale);
   const to = (path: string) => localePath(locale, path);
+  const still = STILLS[getServices(locale).findIndex((o) => o.slug === slug) % STILLS.length];
   const project = s.project ? getProject(locale, s.project) : undefined;
 
   return (
@@ -37,9 +38,9 @@ export default function Service({ locale, slug }: { locale: Locale; slug: string
           provider: providerRef,
         }}
       />
-      <PageHero locale={locale} title={s.h1} intro={s.intro} crumbs={[{ name: t.nav.services, path: "/services" }, { name: s.name, path: `/services/${slug}` }]}>
+      <PageHero locale={locale} still={still} title={s.h1} intro={s.intro} crumbs={[{ name: t.nav.services, path: "/services" }, { name: s.name, path: `/services/${slug}` }]}>
         <div className="actions">
-          <Link href={to("/contact")} className="btn btn-marigold">{t.start}</Link>
+          <Link href={to("/contact")} className="btn btn-solid">{t.start}</Link>
         </div>
       </PageHero>
 
@@ -50,7 +51,7 @@ export default function Service({ locale, slug }: { locale: Locale; slug: string
         </div>
       </section>
 
-      <section className="section tint">
+      <section className="section">
         <div className="wrap split">
           <h2 className="display">{t.service.gets}</h2>
           <dl className="gets">
@@ -73,16 +74,16 @@ export default function Service({ locale, slug }: { locale: Locale; slug: string
                 <p>{project.summary}</p>
                 {project.note && <p className="note">{project.note}</p>}
                 <div className="actions">
-                  <Link className="btn btn-rani" href={to(`/work/${project.slug}`)}>{t.readCase}</Link>
+                  <Link className="btn btn-solid" href={to(`/work/${project.slug}`)}>{t.readCase}</Link>
                 </div>
               </div>
             </div>
-            <Plate project={project} />
           </div>
+          <Devices project={project} />
         </section>
       )}
 
-      <section className="section tint">
+      <section className="section">
         <div className="wrap split">
           <h2 className="display">{t.service.faq}</h2>
           <Faq items={s.faq} />

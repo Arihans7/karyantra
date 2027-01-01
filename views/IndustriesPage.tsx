@@ -14,7 +14,7 @@ export default function IndustriesPage({ locale }: { locale: Locale }) {
   const t = ui(locale);
   return (
     <>
-      <PageHero locale={locale} title={t.industriesPage.title} intro={t.industriesPage.intro} crumbs={[{ name: t.nav.industries, path: "/industries" }]} />
+      <PageHero locale={locale} still="top" title={t.industriesPage.title} intro={t.industriesPage.intro} crumbs={[{ name: t.nav.industries, path: "/industries" }]} />
       <section className="section"><div className="wrap"><Industries locale={locale} as="h2" /></div></section>
       <ContactBand locale={locale} />
     </>

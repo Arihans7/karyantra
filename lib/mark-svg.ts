@@ -8,8 +8,8 @@ export function markSvg(size: number, background?: string) {
   const view = background ? 30 : 23.5;
   const planets = Array.from({ length: PLANETS }, (_, k) => {
     const [x, y] = planetCentre(k);
-    return `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${((p.planet(k) * 180) / Math.PI).toFixed(2)})"><path d="${planet}" fill="${k % 2 ? "#ffffff" : "#ee2f86"}"/><circle r="2.2" fill="#360a26"/></g>`;
+    return `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${((p.planet(k) * 180) / Math.PI).toFixed(2)})"><path d="${planet}" fill="#dcdcdc"/><circle r="2.2" fill="#000"/></g>`;
   }).join("");
   const bg = background ? `<rect x="-30" y="-30" width="60" height="60" rx="13" fill="${background}"/>` : "";
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="${-view} ${-view} ${view * 2} ${view * 2}">${bg}<path d="${sun}" fill="#ffb326"/><circle r="4" fill="#360a26"/>${planets}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="${-view} ${-view} ${view * 2} ${view * 2}">${bg}<path d="${sun}" fill="#d6a152"/><circle r="4" fill="#000"/>${planets}</svg>`;
 }

@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Compare from "@/components/Compare";
 import ContactBand from "@/components/ContactBand";
 import Faq from "@/components/Faq";
 import PageHero from "@/components/PageHero";
-import { Plate } from "@/components/Showcase";
+import { Devices } from "@/components/Showcase";
 import { localePath, type Locale } from "@/lib/i18n";
 import { getIndustry } from "@/lib/industries";
 import { areaServed, JsonLd, pageMeta, providerRef } from "@/lib/seo";
@@ -38,37 +39,20 @@ export default function IndustryPage({ locale, slug }: { locale: Locale; slug: s
           provider: providerRef,
         }}
       />
-      <PageHero locale={locale} title={i.h1} intro={i.intro} crumbs={[{ name: t.nav.industries, path: "/industries" }, { name: i.name, path: `/industries/${slug}` }]}>
+      <PageHero locale={locale} still="edge" title={i.h1} intro={i.intro} crumbs={[{ name: t.nav.industries, path: "/industries" }, { name: i.name, path: `/industries/${slug}` }]}>
         <div className="actions">
-          <Link href={to("/contact")} className="btn btn-marigold">{t.start}</Link>
+          <Link href={to("/contact")} className="btn btn-solid">{t.start}</Link>
         </div>
       </PageHero>
 
       <section className="section">
         <div className="wrap">
           <h2 className="display">{t.industry.compare}</h2>
-          <table className="compare">
-            <thead>
-              <tr>
-                <th scope="col">{t.industry.task}</th>
-                <th scope="col">{t.industry.today}</th>
-                <th scope="col">{t.industry.after}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {i.compare.map((r) => (
-                <tr key={r.task}>
-                  <th scope="row">{r.task}</th>
-                  <td data-label={t.industry.today}>{r.today}</td>
-                  <td data-label={t.industry.after}>{r.after}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <Compare rows={i.compare} t={t.industry} />
         </div>
       </section>
 
-      <section className="section tint">
+      <section className="section">
         <div className="wrap split">
           <h2 className="display">{t.industry.modules}</h2>
           <dl className="gets">
@@ -90,18 +74,18 @@ export default function IndustryPage({ locale, slug }: { locale: Locale; slug: s
               <p>{i.proof}</p>
               {project.note && <p className="note">{project.note}</p>}
               <div className="actions">
-                <a className="btn btn-rani" href={project.live} target="_blank" rel="noopener">
+                <a className="btn btn-solid" href={project.live} target="_blank" rel="noopener">
                   {t.openLive}<span className="sr">: {project.name} {t.newTab}</span>
                 </a>
-                <Link className="btn btn-line-dark" href={to(`/work/${project.slug}`)}>{t.readCase}</Link>
+                <Link className="btn btn-line" href={to(`/work/${project.slug}`)}>{t.readCase}</Link>
               </div>
             </div>
           </div>
-          <Plate project={project} />
         </div>
+        <Devices project={project} />
       </section>
 
-      <section className="section tint">
+      <section className="section">
         <div className="wrap split">
           <h2 className="display">{t.industry.faq}</h2>
           <Faq items={i.faq} />

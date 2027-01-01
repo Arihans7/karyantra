@@ -28,6 +28,20 @@ export default function SmoothScroll() {
     };
   }, []);
 
+  // Opening a question or switching a tab changes the page height.
+  useEffect(() => {
+    let wait = 0;
+    const ro = new ResizeObserver(() => {
+      window.clearTimeout(wait);
+      wait = window.setTimeout(() => ScrollTrigger.refresh(), 150);
+    });
+    ro.observe(document.body);
+    return () => {
+      window.clearTimeout(wait);
+      ro.disconnect();
+    };
+  }, []);
+
   useEffect(() => {
     if (!window.location.hash) scroller.current?.scrollTo(0, { immediate: true, force: true });
     scroller.current?.resize();

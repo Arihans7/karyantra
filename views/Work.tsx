@@ -14,8 +14,8 @@ export default function Work({ locale }: { locale: Locale }) {
   const t = ui(locale);
   return (
     <>
-      <PageHero locale={locale} title={t.workPage.title} intro={t.workPage.intro} crumbs={[{ name: t.nav.work, path: "/work" }]} />
-      <section className="section"><div className="wrap"><Showcase locale={locale} as="h2" /></div></section>
+      <PageHero locale={locale} still="bearing" title={t.workPage.title} intro={t.workPage.intro} crumbs={[{ name: t.nav.work, path: "/work" }]} />
+      <section className="section"><Showcase locale={locale} as="h2" /></section>
       <ContactBand locale={locale} />
     </>
   );

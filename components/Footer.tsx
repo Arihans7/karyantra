@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Logo from "./Logo";
+import LogoReveal from "./LogoReveal";
 import { localePath, type Locale } from "@/lib/i18n";
 import { getIndustries } from "@/lib/industries";
 import { getServices } from "@/lib/services";
@@ -22,7 +22,6 @@ export default function Footer({ locale }: { locale: Locale }) {
     <footer className="footer">
       <div className="wrap footer-grid">
         <div className="footer-brand">
-          <Logo />
           <p>{t.footer.line}</p>
           <address>
             <span>{t.place}</span>
@@ -42,6 +41,7 @@ export default function Footer({ locale }: { locale: Locale }) {
         ))}
       </div>
       <p className="wrap footer-legal">© {new Date().getFullYear()} Karyantra</p>
+      <LogoReveal parts={t.name.parts} />
     </footer>
   );
 }

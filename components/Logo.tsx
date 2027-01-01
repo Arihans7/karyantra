@@ -1,21 +1,24 @@
 import { gearPoints, planetCentre, pose, toPath, PLANET, PLANETS, SUN } from "@/lib/gear";
 
 const p = pose(0);
+const deg = (r: number) => ((r * 180) / Math.PI).toFixed(3);
 const sun = toPath(gearPoints(SUN));
 const planet = toPath(gearPoints(PLANET));
 
-/** The hero gearbox, reduced to its sun and six planets. */
-export function Mark({ size = 40 }: { size?: number }) {
+/** The hero gearbox, reduced to its brass sun and six steel planets. */
+export function Mark({ size }: { size?: number }) {
   return (
     <svg className="mark" width={size} height={size} viewBox="-23.5 -23.5 47 47" aria-hidden="true">
-      <path d={sun} fill="var(--marigold)" transform={`rotate(${(p.sun * 180) / Math.PI})`} />
-      <circle r="4" fill="var(--mark-hole, var(--wine))" />
+      <g transform={`rotate(${deg(p.sun)})`}>
+        <path className="mark-sun" d={sun} />
+      </g>
+      <circle r="4" />
       {Array.from({ length: PLANETS }, (_, k) => {
         const [x, y] = planetCentre(k);
         return (
-          <g key={k} transform={`translate(${x.toFixed(3)} ${y.toFixed(3)}) rotate(${((p.planet(k) * 180) / Math.PI).toFixed(3)})`}>
-            <path d={planet} fill={k % 2 ? "var(--mark-steel, #fff)" : "var(--mark-rani, var(--rani-lit))"} />
-            <circle r="2.2" fill="var(--mark-hole, var(--wine))" />
+          <g key={k} transform={`translate(${x.toFixed(3)} ${y.toFixed(3)}) rotate(${deg(p.planet(k))})`}>
+            <path className="mark-planet" d={planet} />
+            <circle r="2.2" />
           </g>
         );
       })}
@@ -26,7 +29,7 @@ export function Mark({ size = 40 }: { size?: number }) {
 export default function Logo() {
   return (
     <span className="logo" lang="en">
-      <Mark />
+      <Mark size={36} />
       <span>Karyantra</span>
     </span>
   );

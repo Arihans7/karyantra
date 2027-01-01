@@ -4,7 +4,7 @@ import { SERVICES_MR } from "./services.mr";
 export interface Service {
   slug: string;
   name: string;
-  /** One line for the carousel card. */
+  /** One line for the services list. */
   card: string;
   title: string;
   description: string;
@@ -14,7 +14,6 @@ export interface Service {
   includes: { title: string; text: string }[];
   faq: { q: string; a: string }[];
   project?: string;
-  tone: "rani" | "marigold" | "steel" | "white" | "plum";
 }
 
 export const SERVICES: Service[] = [
@@ -43,10 +42,9 @@ export const SERVICES: Service[] = [
     faq: [
       { q: "Will my website come first on Google?", a: "Nobody can honestly promise that. We build the site so Google can read and rank it, and we help you set up Search Console and a Google Business Profile. Ranking then grows with useful content, reviews and time." },
       { q: "Can I update the content myself?", a: "Yes, if you want to. Tell us which parts change often and we will make those editable." },
-      { q: "Do you redesign existing sites?", a: "Yes. We keep the pages and addresses that already bring visitors, so you don't lose the ranking you have." },
+      { q: "Do you redesign existing sites?", a: "Yes, we keep the pages and addresses that already bring visitors, so you don't lose the ranking you have." },
     ],
     project: "nilaya-hospital",
-    tone: "rani",
   },
   {
     slug: "web-app-development",
@@ -71,12 +69,11 @@ export const SERVICES: Service[] = [
       { title: "Room to grow", text: "We build in parts, so new features can be added without starting over." },
     ],
     faq: [
-      { q: "Do we need to install anything?", a: "No. A web app opens in the browser. We can also make it installable on phones, so it has its own icon and opens like an app." },
-      { q: "Can you move our existing data in?", a: "Usually, yes. If it is in Excel, Google Sheets or an older system that can export, we can plan the import as part of the project." },
+      { q: "Do we need to install anything?", a: "No, a web app opens in the browser. We can also make it installable on phones, so it has its own icon and opens like an app." },
+      { q: "Can you move our existing data in?", a: "Usually we can. If it is in Excel, Google Sheets or an older system that can export, we can plan the import as part of the project." },
       { q: "Can we start small?", a: "Yes, and we recommend it. We pick the one task that costs you the most time, build that first and add to it." },
     ],
     project: "seva-point",
-    tone: "steel",
   },
   {
     slug: "business-process-automation",
@@ -103,10 +100,9 @@ export const SERVICES: Service[] = [
     faq: [
       { q: "What can be automated?", a: "Good candidates are steps that repeat often and follow clear rules: data entry, reminders, scheduling, document checks, invoices and reports. If a step needs judgement, we leave it with a person." },
       { q: "Will it replace our staff?", a: "That isn't the aim. It takes the copying and checking off their desk so they can spend time on customers." },
-      { q: "Do we have to change our tools?", a: "Often not. We first look at connecting what you already use." },
+      { q: "Do we have to change our tools?", a: "In many cases you won't. We first look at connecting what you already use." },
     ],
     project: "examflow",
-    tone: "marigold",
   },
   {
     slug: "online-booking-systems",
@@ -131,12 +127,11 @@ export const SERVICES: Service[] = [
       { title: "Fits your website", text: "Booking sits inside your site and matches it, or runs on its own page." },
     ],
     faq: [
-      { q: "Is this only for hospitals and clinics?", a: "No. It suits any business that works by appointment, such as salons, coaching classes, repair services and consultants." },
-      { q: "Can customers still call us?", a: "Of course. Staff can add phone bookings to the same list, so everything stays in one place." },
+      { q: "Is this only for hospitals and clinics?", a: "No, it suits any business that works by appointment, such as salons, coaching classes, repair services and consultants." },
+      { q: "Can customers still call us?", a: "Of course, staff can add phone bookings to the same list, so everything stays in one place." },
       { q: "Can we take payment while booking?", a: "Yes, a payment gateway can be added. You will need an account with a provider, and we help connect it." },
     ],
     project: "nilaya-hospital",
-    tone: "white",
   },
   {
     slug: "admin-dashboards",
@@ -161,12 +156,11 @@ export const SERVICES: Service[] = [
       { title: "History", text: "Every change is kept, so you can see who did what." },
     ],
     faq: [
-      { q: "Can it connect to our current website?", a: "Yes. The portal can sit behind a login button on your existing site." },
+      { q: "Can it connect to our current website?", a: "Yes, the portal can sit behind a login button on your existing site." },
       { q: "Is customer data safe?", a: "We limit access by role, enforce the rules on the server and collect only what the work needs. We will explain how your data is stored before you go live." },
-      { q: "Will it work on phones?", a: "Yes. Staff and customers can both use it from a phone browser." },
+      { q: "Will it work on phones?", a: "Yes, staff and customers can both use it from a phone browser." },
     ],
     project: "seva-point",
-    tone: "plum",
   },
   {
     slug: "whatsapp-automation",
@@ -193,9 +187,8 @@ export const SERVICES: Service[] = [
     faq: [
       { q: "Does WhatsApp charge for this?", a: "WhatsApp has its own charges for some business messages, separate from our work. We go through the likely monthly cost with you before you decide." },
       { q: "Can I use my current number?", a: "Often, yes, but there are conditions about how the number is already being used. We check this first." },
-      { q: "Can a person take over the chat?", a: "Yes. Automation handles the routine part and your staff can step in." },
+      { q: "Can a person take over the chat?", a: "Yes, automation handles the routine part and your staff can step in." },
     ],
-    tone: "rani",
   },
   {
     slug: "ai-assistants",
@@ -220,11 +213,10 @@ export const SERVICES: Service[] = [
       { title: "Checked before launch", text: "We test it with real questions from your customers and fix the weak answers." },
     ],
     faq: [
-      { q: "Can AI give wrong answers?", a: "It can. We reduce the risk by limiting it to your information, testing it with real questions and handing over to a person when it isn't sure." },
+      { q: "Can AI give wrong answers?", a: "Any AI can make mistakes. We reduce the risk by limiting it to your information, testing it with real questions and handing over to a person when it isn't sure." },
       { q: "Which languages can it use?", a: "Current AI models handle English, Hindi and Marathi. We test the languages your customers use before launch." },
-      { q: "Do I need one?", a: "Not always. If a clear page or a short form would solve the problem, we will tell you, because it costs less." },
+      { q: "Do I need one?", a: "Not every business needs one. If a clear page or a short form would solve the problem, we will tell you, because it costs less." },
     ],
-    tone: "steel",
   },
 ];
 

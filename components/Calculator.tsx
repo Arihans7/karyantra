@@ -86,13 +86,13 @@ export default function Calculator({ t, contactHref, moreHref }: Props) {
         <Slider label={t.salary} value={salary} min={6000} max={80000} step={1000} onChange={setSalary} text={`₹${rupees.format(salary)}`} />
       </div>
       <div className="calc-result">
-        <p className="calc-label" aria-hidden="true">{t.result}</p>
         <Counter value={sum.yearlyCost} />
+        <p className="calc-label" aria-hidden="true">{t.result}</p>
         <p className="sr" role="status">{fill(t.spoken, values)}</p>
         <p className="calc-hours" aria-hidden="true">{fill(t.hoursLine, values)}</p>
         <p className="calc-note">{t.note}</p>
         <div className="actions">
-          <Link className="btn btn-marigold" href={`${contactHref}?people=${people}&hours=${hours}&salary=${salary}`}>{t.ask}</Link>
+          <Link className="btn btn-solid" href={`${contactHref}?people=${people}&hours=${hours}&salary=${salary}`}>{t.ask}</Link>
           {moreHref && <Link className="btn btn-line" href={moreHref}>{t.more}</Link>}
         </div>
       </div>

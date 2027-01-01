@@ -16,7 +16,7 @@ export default function CalculatorPage({ locale }: { locale: Locale }) {
   const t = ui(locale);
   return (
     <>
-      <PageHero locale={locale} title={t.calc.title} intro={t.calc.intro} crumbs={[{ name: t.nav.calculator, path: PATH }]} />
+      <PageHero locale={locale} still="top" title={t.calc.title} intro={t.calc.intro} crumbs={[{ name: t.nav.calculator, path: PATH }]} />
       <section className="section calc-section">
         <div className="wrap"><Calculator t={t.calc} contactHref={localePath(locale, "/contact")} /></div>
       </section>
@@ -26,7 +26,7 @@ export default function CalculatorPage({ locale }: { locale: Locale }) {
           <div className="prose">{t.calc.how.map((x) => <p key={x}>{x}</p>)}</div>
         </div>
       </section>
-      <section className="section tint">
+      <section className="section">
         <div className="wrap split">
           <h2 className="display">{t.calc.nextTitle}</h2>
           <dl className="gets">

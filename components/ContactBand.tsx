@@ -12,7 +12,7 @@ export default function ContactBand({ locale, title }: { locale: Locale; title?:
         <div>
           <p>{t.band.text}</p>
           <div className="actions">
-            <Link href={localePath(locale, "/contact")} className="btn btn-marigold">{t.start}</Link>
+            <Link href={localePath(locale, "/contact")} className="btn btn-solid">{t.start}</Link>
             <a className="btn btn-line" href={`tel:${SITE.phone}`}>{fill(t.band.call, { phone: SITE.phoneDisplay })}</a>
           </div>
         </div>

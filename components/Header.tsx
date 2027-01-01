@@ -43,7 +43,7 @@ export default function Header({ locale, t, start, homeLabel }: Props) {
                 {t[key]}
               </Link>
             ))}
-            <Link href={localePath(locale, "/contact")} className="btn btn-marigold btn-small">
+            <Link href={localePath(locale, "/contact")} className="btn btn-solid btn-small">
               {start}
             </Link>
           </nav>

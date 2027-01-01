@@ -1,17 +1,16 @@
+import Image from "next/image";
 import Link from "next/link";
-import ArcCarousel from "@/components/ArcCarousel";
 import Calculator from "@/components/Calculator";
+import Compare from "@/components/Compare";
 import ContactBand from "@/components/ContactBand";
 import Faq from "@/components/Faq";
 import HeroMachine from "@/components/HeroMachine";
-import Industries from "@/components/Industries";
-import NameMerge from "@/components/NameMerge";
+import ServiceList from "@/components/ServiceList";
 import Showcase from "@/components/Showcase";
-import StackBelt from "@/components/StackBelt";
+import TradeTabs from "@/components/TradeTabs";
 import { localePath, type Locale } from "@/lib/i18n";
+import { getIndustries } from "@/lib/industries";
 import { pageMeta } from "@/lib/seo";
-import { getServices } from "@/lib/services";
-import { STACK_GROUPS } from "@/lib/stack";
 import { ui } from "@/lib/ui";
 
 export const homeMeta = (locale: Locale) =>
@@ -24,47 +23,42 @@ export default function Home({ locale }: { locale: Locale }) {
   return (
     <>
       <section className="hero">
-        <HeroMachine />
+        <HeroMachine pause={t.hero.pause} play={t.hero.play} />
         <div className="wrap hero-text">
           <h1 className="display">{t.hero.title}</h1>
           <p>{t.hero.text}</p>
           <div className="actions">
-            <Link href={to("/contact")} className="btn btn-marigold">{t.start}</Link>
+            <Link href={to("/contact")} className="btn btn-solid">{t.start}</Link>
             <Link href={to("/work")} className="btn btn-line">{t.seeWork}</Link>
           </div>
         </div>
       </section>
 
-      <section className="section name">
-        <div className="wrap">
-          <NameMerge parts={t.name.parts} />
-          <div className="name-text">
-            <h2>{t.name.title}</h2>
-            <p>
-              <span lang={lang} className="deva">{t.name.words[0]}</span>
-              {t.name.and}
-              <span lang={lang} className="deva">{t.name.words[1]}</span>
-              {t.name.after}
-            </p>
-          </div>
+      <section className="section">
+        <div className="wrap name-text">
+          <h2 className="display">{t.name.title}</h2>
+          <p>
+            <span lang={lang} className="deva">{t.name.words[0]}</span>
+            {t.name.and}
+            <span lang={lang} className="deva">{t.name.words[1]}</span>
+            {t.name.after}
+          </p>
         </div>
       </section>
 
-      <section className="section work">
-        <div className="wrap">
-          <div className="section-head">
-            <h2 className="display">{t.showcase.title}</h2>
-            <p>{t.showcase.text}</p>
-          </div>
-          <Showcase locale={locale} />
+      <section className="section">
+        <div className="wrap section-head">
+          <h2 className="display">{t.showcase.title}</h2>
+          <p>{t.showcase.text}</p>
         </div>
+        <Showcase locale={locale} />
       </section>
 
-      <section className="arc-section" aria-label={t.nav.services}>
-        <ArcCarousel
-          t={t.arc}
-          items={getServices(locale).map(({ slug, name, card, tone }) => ({ slug, name, card, tone, href: to(`/services/${slug}`) }))}
-        />
+      <section className="section">
+        <div className="wrap">
+          <h2 className="display list-head">{t.services.title}</h2>
+          <ServiceList locale={locale} />
+        </div>
       </section>
 
       <section className="section">
@@ -73,7 +67,21 @@ export default function Home({ locale }: { locale: Locale }) {
             <h2 className="display">{t.industries.title}</h2>
             <p>{t.industries.text}</p>
           </div>
-          <Industries locale={locale} />
+          <TradeTabs
+            label={t.nav.industries}
+            tabs={getIndustries(locale).map((i) => ({
+              key: i.slug,
+              name: i.name,
+              panel: (
+                <>
+                  <Compare rows={i.compare} t={t.industry} />
+                  <div className="actions">
+                    <Link className="btn btn-line" href={to(`/industries/${i.slug}`)}>{i.h1}</Link>
+                  </div>
+                </>
+              ),
+            }))}
+          />
         </div>
       </section>
 
@@ -87,26 +95,11 @@ export default function Home({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section className="section stack">
-        <div className="wrap">
-          <div className="section-head">
-            <h2 className="display">{t.stack.title}</h2>
-            <p>{t.stack.text}</p>
-          </div>
-          <StackBelt pause={t.stack.pause} run={t.stack.run} />
-          <dl className="stack-list">
-            {STACK_GROUPS.map((tools, i) => (
-              <div key={tools}>
-                <dt>{t.stack.jobs[i]}</dt>
-                <dd>{tools}</dd>
-              </div>
-            ))}
-          </dl>
+      <section className="steps-section">
+        <div className="steps-still">
+          <Image src="/render/mesh.webp" alt="" width={2400} height={1350} sizes="(min-width: 1000px) 50vw, 100vw" />
         </div>
-      </section>
-
-      <section className="section steps-section">
-        <div className="wrap">
+        <div className="steps-text">
           <h2 className="display">{t.steps.title}</h2>
           <ol className="steps">
             {t.steps.items.map((s) => (
@@ -119,7 +112,7 @@ export default function Home({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section className="section faq-section">
+      <section className="section">
         <div className="wrap split">
           <h2 className="display">{t.faqTitle}</h2>
           <Faq items={t.faq} />

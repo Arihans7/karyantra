@@ -11,8 +11,8 @@ export const languages = (path: string, base = "") => ({
 });
 
 const SHARE_IMAGE = {
-  en: { url: "/opengraph-image", width: 1200, height: 630, alt: "Karyantra: give your repeat work to a machine" },
-  mr: { url: "/share-mr.png", width: 1200, height: 630, alt: "Karyantra: रोजचे तेच ते काम मशीनवर सोपवा" },
+  en: { url: "/share-en.jpg", width: 1200, height: 630, alt: "Karyantra: give your repeat work to a machine" },
+  mr: { url: "/share-mr.jpg", width: 1200, height: 630, alt: "Karyantra: रोजचे तेच ते काम मशीनवर सोपवा" },
 };
 
 export function pageMeta(locale: Locale, opts: { title: string; description: string; path: string; absolute?: boolean }): Metadata {
@@ -78,7 +78,7 @@ export const orgLd = {
       alternateName: "कार्यंत्र",
       url: SITE_URL,
       logo: `${SITE_URL}/apple-icon`,
-      image: `${SITE_URL}/opengraph-image`,
+      image: `${SITE_URL}/share-en.jpg`,
       description: ui("en").siteDescription,
       email: SITE.email,
       telephone: SITE.phone,

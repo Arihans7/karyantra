@@ -48,8 +48,8 @@ const en: Record<string, Text> = {
     ],
     proof: "Nilaya is our full demo of a hospital website. Search for a doctor, open a profile and go through the booking steps.",
     faq: [
-      { q: "We are a small clinic with one doctor. Is this too much for us?", a: "No. A one-page site with booking may be all you need. We build only the parts you will use." },
-      { q: "Can older patients still call?", a: "Yes. Your staff add phone bookings to the same list, so nobody has to change their habit." },
+      { q: "We are a small clinic with one doctor. Is this too much for us?", a: "No, a one-page site with booking may be all you need. We build only the parts you will use." },
+      { q: "Can older patients still call?", a: "Yes, your staff add phone bookings to the same list, so nobody has to change their habit." },
       { q: "How is patient information kept private?", a: "Booking needs only a few details, so we ask for only those. Access is limited to the staff you choose, and we explain where the data is stored before you go live." },
       { q: "Can you add medical records or billing?", a: "Those are larger systems with their own rules. We look at what you need first, and tell you if a ready-made product would suit you better." },
     ],
@@ -76,10 +76,10 @@ const en: Record<string, Text> = {
     ],
     proof: "ExamFlow schedules papers, picks rooms, builds the seating plan and gives each student their seat number.",
     faq: [
-      { q: "Can you use our existing student list?", a: "Usually, yes. If it is in Excel or can be exported from your current system, we can plan the import." },
-      { q: "Does it work for coaching classes?", a: "Yes. Batches, timetables, tests and enquiries work in much the same way, and we leave out the parts you don't need." },
+      { q: "Can you use our existing student list?", a: "Usually we can. If it is in Excel or can be exported from your current system, we can plan the import." },
+      { q: "Does it work for coaching classes?", a: "Yes, batches, timetables, tests and enquiries work in much the same way, and we leave out the parts you don't need." },
       { q: "Will teachers need training?", a: "A short session is usually enough. We build the screens around the steps your staff already follow." },
-      { q: "Can we start with exams only?", a: "Yes. One department or one exam session is a good first step before the whole college moves over." },
+      { q: "Can we start with exams only?", a: "Yes, one department or one exam session is a good first step before the whole college moves over." },
     ],
   },
   "service-centres": {
@@ -104,10 +104,10 @@ const en: Record<string, Text> = {
     ],
     proof: "SevaPoint runs this way for a digital service centre in Amravati, with a public website, a customer login and a staff dashboard.",
     faq: [
-      { q: "Will it submit forms to government portals for us?", a: "No. Your staff still submit on the official portal. The software handles what happens around it: collecting details, checking documents and keeping customers informed." },
+      { q: "Will it submit forms to government portals for us?", a: "No, your staff still submit on the official portal. The software handles what happens around it: collecting details, checking documents and keeping customers informed." },
       { q: "Is it safe to store Aadhaar and PAN copies?", a: "They need care. We limit who can open them, keep a record of access and help you decide what to keep and when to delete it." },
-      { q: "Our customers are not used to websites. Will it help?", a: "Yes. Staff can fill in the application at the counter. The customer still gets a number and updates." },
-      { q: "Can the website be in Marathi?", a: "Yes. This website is in both languages, and yours can be too." },
+      { q: "Our customers are not used to websites. Will it help?", a: "Yes, staff can fill in the application at the counter. The customer still gets a number and updates." },
+      { q: "Can the website be in Marathi?", a: "Yes, this website is in both languages, and yours can be too." },
     ],
   },
 };
@@ -135,8 +135,8 @@ const mr: Record<string, Text> = {
     ],
     proof: "Nilaya हा हॉस्पिटल वेबसाइटचा आमचा पूर्ण डेमो आहे. डॉक्टर शोधा, प्रोफाइल उघडा आणि बुकिंगच्या पायऱ्या करून पाहा.",
     faq: [
-      { q: "आमचे एकाच डॉक्टरचे छोटे क्लिनिक आहे. हे आमच्यासाठी जास्त होईल का?", a: "नाही. बुकिंग असलेली एका पानाची साइटही पुरेशी असू शकते. तुम्ही वापराल तेवढेच भाग आम्ही तयार करतो." },
-      { q: "वयस्कर रुग्ण फोन करू शकतील का?", a: "हो. फोनवरची बुकिंग कर्मचारी त्याच यादीत टाकतात, त्यामुळे कोणालाही सवय बदलावी लागत नाही." },
+      { q: "आमचे एकाच डॉक्टरचे छोटे क्लिनिक आहे. हे आमच्यासाठी जास्त होईल का?", a: "नाही, बुकिंग असलेली एका पानाची साइटही पुरेशी असू शकते. तुम्ही वापराल तेवढेच भाग आम्ही तयार करतो." },
+      { q: "वयस्कर रुग्ण फोन करू शकतील का?", a: "हो, फोनवरची बुकिंग कर्मचारी त्याच यादीत टाकतात, त्यामुळे कोणालाही सवय बदलावी लागत नाही." },
       { q: "रुग्णांची माहिती खासगी कशी राहते?", a: "बुकिंगसाठी थोडीच माहिती लागते, म्हणून तेवढीच घेतो. ती फक्त तुम्ही निवडलेल्या कर्मचाऱ्यांना दिसते. माहिती कुठे साठवली जाते ते सुरू करण्याआधी सांगतो." },
       { q: "रुग्णांचे रेकॉर्ड किंवा बिलिंग जोडता येईल का?", a: "त्या मोठ्या सिस्टीम असतात आणि त्यांचे वेगळे नियम असतात. आधी तुमची गरज पाहतो. तयार सॉफ्टवेअर जास्त योग्य असेल तर तसे सांगतो." },
     ],
@@ -164,9 +164,9 @@ const mr: Record<string, Text> = {
     proof: "ExamFlow पेपरचे वेळापत्रक ठेवते, खोल्या निवडते, बैठक व्यवस्था लावते आणि प्रत्येक विद्यार्थ्याला सीट नंबर देते.",
     faq: [
       { q: "आमची सध्याची विद्यार्थ्यांची यादी वापरता येईल का?", a: "बहुतेक वेळा हो. ती Excel मध्ये असेल किंवा सध्याच्या सिस्टीममधून एक्स्पोर्ट होत असेल, तर आणता येते." },
-      { q: "कोचिंग क्लाससाठी चालेल का?", a: "हो. बॅच, वेळापत्रक, टेस्ट आणि चौकशी जवळपास तशाच चालतात. तुम्हाला नको असलेले भाग आम्ही वगळतो." },
+      { q: "कोचिंग क्लाससाठी चालेल का?", a: "हो, बॅच, वेळापत्रक, टेस्ट आणि चौकशी जवळपास तशाच चालतात. तुम्हाला नको असलेले भाग आम्ही वगळतो." },
       { q: "शिक्षकांना प्रशिक्षण लागेल का?", a: "सहसा एक छोटे सत्र पुरते. तुमचे कर्मचारी आधीपासून ज्या पायऱ्या पाळतात, त्यांनुसारच स्क्रीन तयार करतो." },
-      { q: "फक्त परीक्षेपासून सुरुवात करता येईल का?", a: "हो. पूर्ण कॉलेजसाठी वापरण्याआधी एक विभाग किंवा एक परीक्षा सत्र ही चांगली सुरुवात आहे." },
+      { q: "फक्त परीक्षेपासून सुरुवात करता येईल का?", a: "हो, पूर्ण कॉलेजसाठी वापरण्याआधी एक विभाग किंवा एक परीक्षा सत्र ही चांगली सुरुवात आहे." },
     ],
   },
   "service-centres": {
@@ -191,10 +191,10 @@ const mr: Record<string, Text> = {
     ],
     proof: "अमरावतीतील एका डिजिटल सेवा केंद्रासाठी SevaPoint असेच काम करते: वेबसाइट, ग्राहक लॉगिन आणि कर्मचाऱ्यांचा डॅशबोर्ड.",
     faq: [
-      { q: "हे सॉफ्टवेअर सरकारी पोर्टलवर फॉर्म भरते का?", a: "नाही. अधिकृत पोर्टलवर फॉर्म तुमचे कर्मचारीच भरतात. त्याआधीचे आणि नंतरचे काम सॉफ्टवेअर करते: माहिती घेणे, कागदपत्रे तपासणे आणि ग्राहकांना कळवणे." },
+      { q: "हे सॉफ्टवेअर सरकारी पोर्टलवर फॉर्म भरते का?", a: "नाही, अधिकृत पोर्टलवर फॉर्म तुमचे कर्मचारीच भरतात. त्याआधीचे आणि नंतरचे काम सॉफ्टवेअर करते: माहिती घेणे, कागदपत्रे तपासणे आणि ग्राहकांना कळवणे." },
       { q: "आधार आणि पॅनच्या प्रती ठेवणे सुरक्षित आहे का?", a: "त्यासाठी काळजी घ्यावी लागते. त्या कोण उघडू शकते हे मर्यादित ठेवतो, कोणी पाहिल्या याची नोंद ठेवतो आणि काय ठेवायचे व कधी काढायचे हे ठरवायला मदत करतो." },
-      { q: "आमच्या ग्राहकांना वेबसाइटची सवय नाही. तरी उपयोग होईल का?", a: "हो. काउंटरवर कर्मचारी अर्ज भरू शकतात. ग्राहकाला क्रमांक आणि माहिती मिळतच राहते." },
-      { q: "वेबसाइट मराठीत होईल का?", a: "हो. ही वेबसाइट दोन्ही भाषांत आहे, तुमचीही तशी करता येईल." },
+      { q: "आमच्या ग्राहकांना वेबसाइटची सवय नाही. तरी उपयोग होईल का?", a: "हो, काउंटरवर कर्मचारी अर्ज भरू शकतात. ग्राहकाला क्रमांक आणि माहिती मिळतच राहते." },
+      { q: "वेबसाइट मराठीत होईल का?", a: "हो, ही वेबसाइट दोन्ही भाषांत आहे, तुमचीही तशी करता येईल." },
     ],
   },
 };

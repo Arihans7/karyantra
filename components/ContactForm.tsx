@@ -67,8 +67,8 @@ export default function ContactForm({ services, t }: { services: string[]; t: UI
         {errors.details && <p id="e-details" className="error">{errors.details}</p>}
       </div>
       <div className="actions">
-        <button className="btn btn-rani" type="submit" value="whatsapp">{t.whatsapp}</button>
-        <button className="btn btn-line-dark" type="submit" value="email">{t.email}</button>
+        <button className="btn btn-solid" type="submit" value="whatsapp">{t.whatsapp}</button>
+        <button className="btn btn-line" type="submit" value="email">{t.email}</button>
       </div>
       <p className="note">{t.note}</p>
     </form>

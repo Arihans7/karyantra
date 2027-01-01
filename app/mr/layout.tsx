@@ -6,7 +6,7 @@ import { deva } from "@/lib/fonts.mr";
 import { layoutMeta } from "@/lib/seo";
 
 export const metadata = layoutMeta("mr");
-export const viewport: Viewport = { themeColor: "#360a26" };
+export const viewport: Viewport = { themeColor: "#000000" };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

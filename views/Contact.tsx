@@ -16,7 +16,7 @@ export default function Contact({ locale }: { locale: Locale }) {
   const c = t.contactPage;
   return (
     <>
-      <PageHero locale={locale} title={c.title} intro={c.intro} crumbs={[{ name: t.nav.contact, path: "/contact" }]} />
+      <PageHero locale={locale} still="edge" title={c.title} intro={c.intro} crumbs={[{ name: t.nav.contact, path: "/contact" }]} />
       <section className="section">
         <div className="wrap contact-grid">
           <ContactForm t={t.form} services={getServices(locale).map((s) => s.name)} />

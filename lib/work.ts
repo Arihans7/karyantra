@@ -9,11 +9,9 @@ export interface Project {
   description: string;
   summary: string;
   live: string;
-  plate: string;
-  hero: string;
-  heroH: number;
+  /** Laptop and phone showing the site. Made from the screenshots, see README. */
+  render: string;
   heroAlt: string;
-  phone: string;
   phoneAlt: string;
   note?: string;
   problem: string[];
@@ -34,11 +32,8 @@ export const PROJECTS: Project[] = [
     summary:
       "A website, customer portal and staff dashboard for a digital service centre in Amravati. People apply online, upload their documents once and follow every request to the end.",
     live: "https://seva-point.vercel.app",
-    plate: "#1d5b8c",
-    hero: "/work/sevapoint.webp",
-    heroH: 4200,
+    render: "/render/sevapoint.webp",
     heroAlt: "SevaPoint home page with a search box for certificates and government services",
-    phone: "/work/sevapoint-phone.webp",
     phoneAlt: "SevaPoint home page on a phone",
     problem: [
       "Customers of a neighbourhood service centre kept calling or visiting to ask the same things: which documents a form needs, what it costs, and where their application stands.",
@@ -68,11 +63,8 @@ export const PROJECTS: Project[] = [
     summary:
       "A full website for a multispeciality hospital. Patients search doctors by name, speciality or condition, then book an appointment in three short steps.",
     live: "https://hospital-demo-beta-beige.vercel.app",
-    plate: "#16464a",
-    hero: "/work/nilaya.webp",
-    heroH: 4600,
+    render: "/render/nilaya.webp",
     heroAlt: "Nilaya Hospitals home page with emergency status and appointment booking",
-    phone: "/work/nilaya-phone.webp",
     phoneAlt: "Nilaya Hospitals home page on a phone",
     note: "Nilaya is a demonstration project. The hospital, its doctors and its figures are fictional.",
     problem: [
@@ -104,11 +96,8 @@ export const PROJECTS: Project[] = [
     summary:
       "Teachers schedule papers and the system works out rooms and seating. Students log in and see their own timetable, room and seat number.",
     live: "https://exam-management-system-psi.vercel.app",
-    plate: "#2c5145",
-    hero: "/work/examflow.webp",
-    heroH: 900,
+    render: "/render/examflow.webp",
     heroAlt: "ExamFlow teacher dashboard listing upcoming exams and rooms to allocate",
-    phone: "/work/examflow-phone.webp",
     phoneAlt: "ExamFlow student view with an admit card and seat number",
     note: "The screens here show sample data.",
     problem: [

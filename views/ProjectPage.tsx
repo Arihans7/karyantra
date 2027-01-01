@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ContactBand from "@/components/ContactBand";
 import PageHero from "@/components/PageHero";
-import { Plate } from "@/components/Showcase";
+import { Devices } from "@/components/Showcase";
 import { fill, localePath, type Locale } from "@/lib/i18n";
 import { JsonLd, pageMeta, providerRef } from "@/lib/seo";
 import { getService } from "@/lib/services";
@@ -33,20 +33,20 @@ export default function ProjectPage({ locale, slug }: { locale: Locale; slug: st
           description: p.description,
           url: `${SITE_URL}${to(`/work/${slug}`)}`,
           sameAs: p.live,
-          image: `${SITE_URL}${p.hero}`,
+          image: `${SITE_URL}${p.render}`,
           creator: providerRef,
         }}
       />
       <PageHero locale={locale} title={p.title} intro={p.summary} crumbs={[{ name: t.nav.work, path: "/work" }, { name: p.name, path: `/work/${slug}` }]}>
         <div className="actions">
-          <a className="btn btn-marigold" href={p.live} target="_blank" rel="noopener">
+          <a className="btn btn-solid" href={p.live} target="_blank" rel="noopener">
             {t.openLive}<span className="sr"> {t.newTab}</span>
           </a>
         </div>
         {p.note && <p className="note">{p.note}</p>}
       </PageHero>
 
-      <section className="case-plate"><div className="wrap"><Plate project={p} priority /></div></section>
+      <Devices project={p} priority />
 
       <section className="section">
         <div className="wrap split">
@@ -55,7 +55,7 @@ export default function ProjectPage({ locale, slug }: { locale: Locale; slug: st
         </div>
       </section>
 
-      <section className="section tint">
+      <section className="section">
         <div className="wrap split">
           <h2 className="display">{t.project.built}</h2>
           <dl className="gets">
@@ -80,7 +80,7 @@ export default function ProjectPage({ locale, slug }: { locale: Locale; slug: st
         </div>
       </section>
 
-      <section className="section tint">
+      <section className="section">
         <div className="wrap split">
           <h2 className="display">{t.project.behind}</h2>
           <div className="prose">
